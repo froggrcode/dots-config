@@ -1,0 +1,13 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+
+# BEGIN_KITTY_THEME
+# Tokyo Night
+include current-theme.conf
+# END_KITTY_THEME
+
+ font_family      Lilex Nerd Font mono
+background_opacity 0.90
+# dynamic_background_opacity yes
+ confirm_os_window_close 0
+# hide_window_decorations yes
+

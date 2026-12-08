@@ -1,0 +1,81 @@
+;; ~/.config/eww/eww.yuck   (real file: ~/dots/config/eww/eww.yuck)
+;;
+;; Pop-up control panel. It is NOT part of the bar: open it with Super+p or by
+;; clicking the status text in dwm's bar, close it with the x button or the
+;; same key. Styling lives in eww.scss.
+;;
+;; Debugging:  eww logs      eww state      eww reload   (after editing)
+
+;; ---------------------------------------------------------------------
+;; DATA: each defpoll runs a shell command every :interval and keeps the
+;; output as a variable the widgets below can use.
+;; ---------------------------------------------------------------------
+(defpoll volume     :interval "2s"  `pamixer --get-volume`)
+(defpoll muted      :interval "2s"  `pamixer --get-mute`)
+(defpoll brightness :interval "5s"  `brightnessctl -m | cut -d, -f4 | tr -d '%'`)
+(defpoll wifi       :interval "10s" `nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d: -f2 | head -n1`)
+(defpoll bt         :interval "10s" `bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo on || echo off`)
+(defpoll battery    :interval "30s" `cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1`)
+
+;; ---------------------------------------------------------------------
+;; WINDOW
+;; wm-ignore true = dwm leaves it alone: it is not tiled, it sits exactly
+;; where :geometry says (just under the bar, top right).
+;; ---------------------------------------------------------------------
+(defwindow controlpanel
+  :monitor 0
+  :geometry (geometry :x "-8px" :y "34px" :width "300px" :anchor "top right")
+  :stacking "fg"
+  :wm-ignore true
+  (panel))
+
+;; ---------------------------------------------------------------------
+;; WIDGETS
+;; ---------------------------------------------------------------------
+
+;; A labelled slider. {} in :cmd is replaced by the slider value, which can
+;; have decimals, so printf rounds it to a whole number first.
+(defwidget slider-row [label value cmd]
+  (box :class "row" :orientation "h" :space-evenly false :spacing 10
+    (label :class "row-label" :text label)
+    (scale :class "slider" :hexpand true :min 0 :max 101 :value value :onchange cmd)
+    (label :class "row-value" :text "${round(value, 0)}%")))
+
+;; A square toggle button. active=true paints it in the accent color.
+(defwidget tile [label sub active cmd]
+  (button :class "tile ${active ? 'on' : 'off'}" :onclick cmd
+    (box :orientation "v" :space-evenly false
+      (label :class "tile-title" :text label)
+      (label :class "tile-sub" :text sub :limit-width 12))))
+
+(defwidget panel []
+  (box :class "panel" :orientation "v" :space-evenly false :spacing 12
+
+    ;; header: title, battery, close
+    (box :class "header" :orientation "h" :space-evenly false :spacing 8
+      (label :class "title" :text "Control" :hexpand true :halign "start")
+      (label :class "battery" :visible {battery != ""} :text "BAT ${battery}%")
+      (button :class "close" :onclick "eww close controlpanel" "x"))
+
+    ;; sliders
+    (slider-row :label "VOL" :value volume
+                :cmd "pamixer --set-volume $(printf '%.0f' {})")
+    (slider-row :label "BRI" :value brightness
+                :cmd "brightnessctl set $(printf '%.0f' {})%")
+
+    ;; toggles: mute, wifi (opens nmtui), bluetooth (power on/off)
+    (box :class "tiles" :orientation "h" :space-evenly true :spacing 8
+      (tile :label "Sound" :sub {muted == "true" ? "muted" : "on"}
+            :active {muted != "true"} :cmd "pamixer -t")
+      (tile :label "Wi-Fi" :sub {wifi != "" ? wifi : "off"}
+            :active {wifi != ""} :cmd "kitty -e nmtui")
+      (tile :label "Bluetooth" :sub bt
+            :active {bt == "on"}
+            :cmd "bluetoothctl power ${bt == 'on' ? 'off' : 'on'}"))
+
+    ;; power
+    (box :class "power" :orientation "h" :space-evenly true :spacing 8
+      (button :class "power-btn" :onclick "eww close controlpanel; slock" "Lock")
+      (button :class "power-btn" :onclick "pkill -x dwm" "Log out")
+      (button :class "power-btn" :onclick "systemctl reboot" "Reboot")
+      (button :class "power-btn danger" :onclick "systemctl poweroff" "Off"))))

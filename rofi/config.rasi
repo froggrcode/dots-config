@@ -1,0 +1,123 @@
+configuration {
+    modi:                       "drun";
+    show-icons:                 true;
+    icon-theme:                 "Papirus-Dark"; 
+    drun-display-format:        "{icon} {name}";
+}
+
+/* ==========================================================================
+   GUNDAM HANGAR TOKYO NIGHT THEME BLOCK
+   ========================================================================== */
+
+* {
+    /* Main Background & Surface Colors */
+    bg-base:     #13141f; /* Deep hangar shadow background */
+    bg-alt:      #1e2130; /* Elevated steel surface */
+    bg-select:   #3c76d2; /* Cobalt shoulder armor selection */
+    
+    /* Foreground / Text Colors */
+    fg-main:     #dce4f2; /* Lit white armor text */
+    fg-muted:    #737aa2; /* Steel tower shadow text */
+    fg-alt:      #a9b1d6; /* Secondary foreground */
+    
+    /* System & Functional Colors */
+    accent:      #f5b82e; /* V-Fin gold prompt & highlights */
+    active:      #39d98a; /* Glowing optical visor green */
+    urgent:      #c8372d; /* Chest armor crimson */
+
+    /* Global properties mapping */
+    background-color:            transparent;
+    text-color:                  @fg-main;
+    margin:                      0;
+    padding:                     0;
+    spacing:                     0;
+}
+
+window {
+    background-color:            @bg-base;
+    border:                      2px;
+    border-color:                @bg-select;
+    border-radius:               6px;
+    width:                       600px;
+    padding:                     15px;
+}
+
+mainbox {
+    children:                    [ inputbar, listview ];
+}
+
+inputbar {
+    background-color:            @bg-alt;
+    border-radius:               4px;
+    padding:                     8px 12px;
+    margin:                      0px 0px 10px 0px;
+    children:                    [ prompt, entry ];
+}
+
+prompt {
+    text-color:                  @accent;
+    margin:                      0px 10px 0px 0px;
+}
+
+entry {
+    text-color:                  @fg-main;
+    placeholder:                 "Search...";
+    placeholder-color:           @fg-muted;
+}
+
+listview {
+    fixed-height:                0;
+    lines:                       8;
+    spacing:                     4px;
+    scrollbar:                   false;
+}
+
+element {
+    padding:                     6px 12px;
+    border-radius:               4px;
+}
+
+element normal normal {
+    background-color:            transparent;
+    text-color:                  @fg-main;
+}
+
+element alternate normal {
+    background-color:            transparent;
+    text-color:                  @fg-main;
+}
+
+element normal active {
+    text-color:                  @active;
+}
+
+element normal urgent {
+    text-color:                  @urgent;
+}
+
+element selected normal {
+    background-color:            @bg-select;
+    text-color:                  @fg-main;
+}
+
+element selected active {
+    background-color:            @active;
+    text-color:                  @bg-base;
+}
+
+element selected urgent {
+    background-color:            @urgent;
+    text-color:                  @fg-main;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+
+element-icon {
+    background-color:            transparent;
+    size:                        29px;
+    margin:                      0px 8px 0px 0px;
+}
+

@@ -1,0 +1,74 @@
+// ~/.config/eww/eww.scss   (real file: ~/dots/config/eww/eww.scss)
+// Colors are copied from your kanagawa_hybrid palette. eww cannot read the
+// Lua palette file, so change a color here by hand if you change it there.
+
+$bg:      #101012;
+$surface: #1b1b1e;   // raised areas
+$raised:  #26262a;   // buttons
+$border:  #303034;
+$fg:      #c5c9c5;
+$grey:    #727169;
+$accent:  #c0a36e;   // same yellow as dwm's selected tag
+$blue:    #7e9cd8;
+$red:     #c34043;
+
+* {
+  all: unset;                      // start from a clean slate (GTK defaults off)
+  font-family: "Lilex Nerd Font";
+  font-size: 13px;
+  color: $fg;
+}
+
+.panel {
+  background-color: $bg;
+  border: 1px solid $border;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.title   { font-weight: bold; font-size: 15px; }
+.battery { color: $grey; }
+
+.close {
+  padding: 0 8px;
+  border-radius: 6px;
+  color: $grey;
+}
+.close:hover { background-color: $raised; color: $fg; }
+
+.row-label { color: $grey; min-width: 30px; }
+.row-value { color: $grey; min-width: 38px; }
+
+// slider pieces
+scale trough {
+  min-height: 6px;
+  background-color: $raised;
+  border-radius: 3px;
+}
+scale highlight {
+  background-color: $blue;
+  border-radius: 3px;
+}
+scale slider { min-width: 0; min-height: 0; }
+
+// toggle tiles
+.tile {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 8px 4px;
+}
+.tile.on  { background-color: $accent; border-color: $accent; }
+.tile.on label { color: $bg; }
+.tile:hover { border-color: $accent; }
+.tile-title { font-weight: bold; }
+.tile-sub   { font-size: 11px; color: $grey; }
+
+// power row
+.power-btn {
+  background-color: $raised;
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+.power-btn:hover        { background-color: $border; }
+.power-btn.danger:hover { background-color: $red; }
